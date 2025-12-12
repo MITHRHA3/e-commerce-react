@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "Royal Canin",
+    "price": 2949,
+    "image": "royalcanin"
+  },
+  {
+    "id": 2,
+    "name": "Whiskas",
+    "price": 1899,
+    "image": "whiskas"
+  },
+  {
+    "id": 3,
+    "name": "Pedigree",
+    "price": 1599,
+    "image": "pedigree"
+  },
+  {
+    "id": 4,
+    "name": "Meow Mix",
+    "price": 1299,
+    "image": "meowmix"
+  },
+  {
+    "id": 5,
+    "name": "Milk Bone",
+    "price": 450,
+    "image": "milkbone"
+  },
+  {
+    "id": 6,
+    "name": "Dog Chew Toy",
+    "price": 299,
+    "image": "dogchewtoy"
+  },
+  {
+    "id": 7,
+    "name": "Cat Thread",
+    "price": 199,
+    "image": "catthread"
+  },
+  {
+    "id": 8,
+    "name": "Fresh Pet",
+    "price": 2200,
+    "image": "freshpet"
+  },
+  {
+    "id": 9,
+    "name": "Just For Dogs",
+    "price": 1800,
+    "image": "justfordogs"
+  },
+  {
+    "id": 10,
+    "name": "Zippy Treats",
+    "price": 350,
+    "image": "zippy"
+  },
+  {
+    "id": 11,
+    "name": "cat toys",
+    "price": 300,
+    "image": "C:\\Users\\mithr\\OneDrive\\Desktop\\e-commerce\\e-commerce-react\\src\\assets\\catthread.png"
+  }
+]
