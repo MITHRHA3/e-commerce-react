@@ -1,13 +1,20 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { mockApi } from '../services/mockApi';
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
   
   useEffect(() => {
     const fetchOrders = async () => {
-      const response = await fetch('http://localhost:3001/orders');
-      const data = await response.json();
-      setOrders(data);
+      try {
+        const userId = sessionStorage.getItem('userId') || 'guest';
+        const data = await mockApi.getOrders(userId);
+        setOrders(data);
+      } catch (error) {
+        console.error('Error fetching orders:', error);
+        setOrders([]);
+      }
     };
     fetchOrders();
   }, []);
@@ -17,7 +24,7 @@ const Orders = () => {
       <div className="bg-purple-200 text-white p-4 flex justify-between">
         <h1 className="text-xl font-bold">Pet Care Hub</h1>
         <div className="flex gap-4">
-          <a href="/">Home</a><a href="/products">Products</a><a href="/cart">Cart</a><a href="/orders">Orders</a><a href="/login">Login</a>
+          <Link to="/">Home</Link><Link to="/products">Products</Link><Link to="/cart">Cart</Link><Link to="/orders">Orders</Link><Link to="/login">Login</Link>
         </div>
       </div>
       <div className="p-4">
@@ -30,7 +37,7 @@ const Orders = () => {
             </div>
             <div className="text-right">
               <p className="font-bold text-purple-200">₹{order.total}</p>
-              <p className="text-green-600">{order.status}</p>
+              <p className="text-green-600">Delivered</p>
             </div>
           </div>
         ))}

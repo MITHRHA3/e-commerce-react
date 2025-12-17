@@ -64,5 +64,17 @@
     "name": "cat toys",
     "price": 300,
     "image": "C:\\Users\\mithr\\OneDrive\\Desktop\\e-commerce\\e-commerce-react\\src\\assets\\catthread.png"
+  },
+  {
+    "id": 12,
+    "name": "Royal Canin Adult",
+    "price": 2500,
+    "image": "default"
+  },
+  {
+    "id": 13,
+    "name": "Royal Canin Adult",
+    "price": 2500,
+    "image": "default"
   }
 ]

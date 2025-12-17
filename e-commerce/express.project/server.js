@@ -8,6 +8,9 @@ const port = 3001;
 app.use(express.json());
 app.use(cors());
 
+app.use('/auth', require('./routes/auth'));
+app.use('/orders', require('./routes/orders'));
+
 const productsFile = path.join(__dirname, 'data', 'products.json');
 const cartFile = path.join(__dirname, 'data', 'cart.json');
 const ordersFile = path.join(__dirname, 'data', 'orders.json');
@@ -17,7 +20,7 @@ const readProducts = () => {
     const data = fs.readFileSync(productsFile, 'utf8');
     return data ? JSON.parse(data) : [];
   } catch {
-    return [{id:1,name:'Royal Canin',price:2949,image:'royalcanin'},{id:2,name:'Whiskas',price:1899,image:'whiskas'},{id:3,name:'Pedigree',price:1599,image:'pedigree'},{id:4,name:'Meow Mix',price:1299,image:'meowmix'},{id:5,name:'Milk Bone',price:450,image:'milkbone'},{id:6,name:'Dog Chew Toy',price:299,image:'dogchewtoy'},{id:7,name:'Cat Thread',price:199,image:'catthread'},{id:8,name:'Fresh Pet',price:2200,image:'freshpet'},{id:9,name:'Just For Dogs',price:1800,image:'justfordogs'},{id:10,name:'Zippy Treats',price:350,image:'zippy'}];
+    return [];
   }
 };
 
@@ -56,13 +59,19 @@ app.get('/products', (req, res) => {
 });
 
 app.post('/products', (req, res) => {
+  const { name, price, image } = req.body;
+  if (!name || !price || !image) {
+    return res.status(400).json({ error: "All fields required" });
+  }
+  
   const products = readProducts();
   const newProduct = {
     id: Math.max(...products.map(p => p.id), 0) + 1,
-    name: req.body.name,
-    price: parseInt(req.body.price),
-    image: req.body.image || 'default'
+    name,
+    price: parseInt(price),
+    image
   };
+  
   products.push(newProduct);
   writeProducts(products);
   res.status(201).json(newProduct);
@@ -73,8 +82,8 @@ app.get('/cart', (req, res) => {
 });
 
 app.post('/cart', (req, res) => {
-  const cart = readCart();
   const { productId, quantity = 1 } = req.body;
+  const cart = readCart();
   const products = readProducts();
   const product = products.find(p => p.id === productId);
   
@@ -106,38 +115,15 @@ app.put('/cart/:id', (req, res) => {
   res.json(cart);
 });
 
-app.get('/orders', (req, res) => {
-  res.json(readOrders());
-});
 
-app.post('/orders', (req, res) => {
-  const orders = readOrders();
-  const cart = readCart();
-  
-  if (cart.length === 0) {
-    return res.status(400).json({error: 'Cart is empty'});
-  }
-  
-  const newOrder = {
-    id: orders.length + 1,
-    items: cart,
-    total: cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
-    date: new Date().toISOString(),
-    status: 'Confirmed'
-  };
-  
-  orders.push(newOrder);
-  writeOrders(orders);
-  writeCart([]);
-  
-  res.status(201).json(newOrder);
-});
+
+
 
 app.get('/', (req, res) => {
   res.send('Pet Store API - Use /products for products');
 });
 
-if (!fs.existsSync(productsFile)) writeProducts(readProducts());
+if (!fs.existsSync(productsFile)) writeProducts([]);
 if (!fs.existsSync(cartFile)) writeCart([]);
 if (!fs.existsSync(ordersFile)) writeOrders([]);
 

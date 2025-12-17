@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { mockApi } from '../services/mockApi';
 import royalcanin from '../assets/royalcanin.png';
 import whiskas from '../assets/whiskas.png';
 import pedigree from '../assets/pedigree.png';
@@ -19,9 +21,14 @@ const Cart = () => {
   
   useEffect(() => {
     const fetchCart = async () => {
-      const response = await fetch('http://localhost:3001/cart');
-      const data = await response.json();
-      setItems(data);
+      try {
+        const userId = sessionStorage.getItem('userId') || 'guest';
+        const data = await mockApi.getCart(userId);
+        setItems(data);
+      } catch (error) {
+        console.error('Error fetching cart:', error);
+        setItems([]);
+      }
     };
     fetchCart();
   }, []);
@@ -30,13 +37,13 @@ const Cart = () => {
     const item = items.find(item => item.id === id);
     const newQuantity = type === 'inc' ? item.quantity + 1 : Math.max(0, item.quantity - 1);
     
-    const response = await fetch(`http://localhost:3001/cart/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ quantity: newQuantity })
-    });
-    const updatedCart = await response.json();
-    setItems(updatedCart);
+    try {
+      const userId = sessionStorage.getItem('userId') || 'guest';
+      const updatedCart = await mockApi.updateCartItem(id, newQuantity, userId);
+      setItems(updatedCart);
+    } catch (error) {
+      console.error('Error updating cart:', error);
+    }
   };
   
   const handleCheckout = async () => {
@@ -45,14 +52,13 @@ const Cart = () => {
       return;
     }
     
-    const response = await fetch('http://localhost:3001/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' }
-    });
-    
-    if (response.ok) {
+    try {
+      const userId = sessionStorage.getItem('userId') || 'guest';
+      await mockApi.createOrder(userId);
       alert('Order placed successfully!');
       setItems([]);
+    } catch (error) {
+      alert('Error: ' + error.message);
     }
   };
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -62,7 +68,7 @@ const Cart = () => {
       <div className="bg-purple-200 text-white p-4 flex justify-between">
         <h1 className="text-xl font-bold">Pet Care Hub</h1>
         <div className="flex gap-4">
-          <a href="/">Home</a><a href="/products">Products</a><a href="/cart">Cart</a><a href="/orders">Orders</a><a href="/login">Login</a>
+          <Link to="/">Home</Link><Link to="/products">Products</Link><Link to="/cart">Cart</Link><Link to="/orders">Orders</Link><Link to="/login">Login</Link>
         </div>
       </div>
       <div className="p-4">

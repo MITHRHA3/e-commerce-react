@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { mockApi } from '../services/mockApi';
 import royalcanin from '../assets/royalcanin.png';
 import whiskas from '../assets/whiskas.png';
 import pedigree from '../assets/pedigree.png';
@@ -19,9 +21,13 @@ const Home = () => {
   
   useEffect(() => {
     const fetchProducts = async () => {
-      const response = await fetch('http://localhost:3001/products');
-      const data = await response.json();
-      setTopProducts(data.slice(0, 3));
+      try {
+        const data = await mockApi.getProducts();
+        setTopProducts(data.slice(0, 3));
+      } catch (error) {
+        console.error('Error fetching products:', error);
+        setTopProducts([]);
+      }
     };
     fetchProducts();
   }, []);
@@ -32,11 +38,11 @@ const Home = () => {
         <nav className="max-w-6xl mx-auto flex justify-between items-center">
           <h1 className="text-2xl font-bold">Pet Care Hub</h1>
           <div className="flex gap-4">
-            <a href="/">Home</a>
-            <a href="/products" >Products</a>
-            <a href="/cart">Cart</a>
-            <a href="/orders">Orders</a>
-            <a href="/login">Login</a>
+            <Link to="/">Home</Link>
+            <Link to="/products">Products</Link>
+            <Link to="/cart">Cart</Link>
+            <Link to="/orders">Orders</Link>
+            <Link to="/login">Login</Link>
           </div>
         </nav>
       </header>

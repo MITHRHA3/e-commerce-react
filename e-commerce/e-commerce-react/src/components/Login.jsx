@@ -11,10 +11,12 @@ const Login = () => {
     if (username === 'admin' && password === 'admin123') {
       sessionStorage.setItem('isLoggedIn', 'true');
       sessionStorage.setItem('role', 'admin');
+      sessionStorage.setItem('userId', 'admin');
       navigate('/admin');
     } else if (username === 'user' && password === 'user123') {
       sessionStorage.setItem('isLoggedIn', 'true');
       sessionStorage.setItem('role', 'user');
+      sessionStorage.setItem('userId', 'user');
       navigate('/');
     } else {
       alert('Invalid credentials');

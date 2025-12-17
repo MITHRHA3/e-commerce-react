@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { mockApi } from '../services/mockApi';
 import royalcanin from '../assets/royalcanin.png';
 import whiskas from '../assets/whiskas.png';
 import pedigree from '../assets/pedigree.png';
@@ -19,25 +21,24 @@ const Products = () => {
   
   useEffect(() => {
     const fetchProducts = async () => {
-      const response = await fetch('http://localhost:3001/products');
-      const data = await response.json();
-      setProducts(data);
+      try {
+        const data = await mockApi.getProducts();
+        setProducts(data);
+      } catch (error) {
+        console.error('Error fetching products:', error);
+        setProducts([]);
+      }
     };
     fetchProducts();
   }, []);
   
   const addToCart = async (productId) => {
-    const response = await fetch('http://localhost:3001/cart', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ productId, quantity: 1 })
-    });
-    
-    if (response.ok) {
+    try {
+      const userId = sessionStorage.getItem('userId') || 'guest';
+      await mockApi.addToCart(productId, 1, userId);
       alert('Product added to cart!');
-    } else {
-      const error = await response.json();
-      alert('Error: ' + (error.error || 'Failed to add to cart'));
+    } catch (error) {
+      alert('Error: ' + error.message);
     }
   };
 
@@ -46,7 +47,7 @@ const Products = () => {
     <div className="bg-purple-200 text-white p-4 flex justify-between">
   <h1 className="text-xl font-bold">Pet Care Hub</h1>
   <div className="flex gap-4">
-  <a href="/">Home</a><a href="/products">Products</a><a href="/cart">Cart</a><a href="/orders">Orders</a><a href="/login">Login</a>
+  <Link to="/">Home</Link><Link to="/products">Products</Link><Link to="/cart">Cart</Link><Link to="/orders">Orders</Link><Link to="/login">Login</Link>
         </div>
       </div>
  <div className="p-4">
