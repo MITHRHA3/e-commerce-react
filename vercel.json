@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "e-commerce/e-commerce-react/dist/**", "use": "@vercel/static" },
+    { "src": "e-commerce/express.project/server.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "e-commerce/express.project/server.js" },
+    { "src": "/(.*)", "dest": "e-commerce/e-commerce-react/dist/$1" }
+  ]
+}

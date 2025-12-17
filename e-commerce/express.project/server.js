@@ -127,6 +127,10 @@ if (!fs.existsSync(productsFile)) writeProducts([]);
 if (!fs.existsSync(cartFile)) writeCart([]);
 if (!fs.existsSync(ordersFile)) writeOrders([]);
 
-app.listen(port, () => {
-  console.log("Server running at http://localhost:3001");
-});
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(port, () => {
+    console.log("Server running at http://localhost:3001");
+  });
+}
+
+module.exports = app;
